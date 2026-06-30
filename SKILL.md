@@ -1,81 +1,67 @@
 ---
 name: design-brief
 description: >
-  Turns a short product description into a research-backed design brief for handoff to
-  Claude Design. Researches the real end user (a user persona) and folds it into the brief.
-  Use when the user wants to start a new design, says "write a brief," "design brief,"
-  "I want to build [an app/tool/product] for [someone]," or asks who they are designing for
-  before building any UI. Do NOT use for visual/UI generation itself — this produces the
-  brief that comes before design.
+  Turns a short product description into a concise, research-backed design brief — a single page
+  (why we're building it, who it's for, the core insight, the high-level things to know) you hand
+  to Claude Design before designing any screen. Researches the real end user and folds it in;
+  goes deeper only on request. Use when the user wants to start a new design, says "write a
+  brief," "design brief," "I want to build [an app/tool/product] for [someone]," or asks who they
+  are designing for before building any UI. Do NOT use for visual/UI generation itself — this
+  produces the brief that comes before design.
 ---
 
 # Design Brief
 
-Produce a research-backed design brief from a short product description, with the end
-user researched and built in. The brief is the artifact you hand to Claude Design before
-designing a single screen.
+Produce a concise, research-backed design brief from a short product description. The brief is a
+single page you hand to Claude Design before designing a screen: why you're building it, who it's
+for, and the high-level things to know. The end user is researched and built in, not guessed.
 
 ## Core principle
 
-Design starts with the user, not the screen. Before describing what a product looks like,
-this skill establishes who it is for and what their real-world context is. A brief without
-a researched user is a guess.
+Design starts with the user, not the screen. Establish who the product is for and their
+real-world context before describing what it looks like. A brief without a researched user is a
+guess. But the brief is a starting point, not a dossier — keep it to one page; depth comes from
+specificity, not length.
 
-## Input
+## Operating style: ask iteratively, don't interrogate
 
-The user gives a short description of what they are building and, ideally, who it is for.
-Examples:
-- "Relay — a shift-handoff app for nurses on hospital tablets"
-- "A reading tutor for second graders in low-connectivity classrooms"
-
-If the description is missing the user, the setting, or the core job, ask up to THREE
-short questions to fill the biggest gaps — then proceed. Do not interrogate.
+Ask questions in small rounds (1–3 at a time) at the moment each decision matters, not as one
+upfront questionnaire. Use the question-picker (tappable options) when the user is choosing
+between options. Surface what your research found, then ask, so they choose with context. If the
+user says "you decide" or "continue," pick the best-supported option, say why in one line, and
+move on.
 
 ## Steps
 
-1. **Clarify the frame (only if needed).** Confirm three things: what is being built, who
-   uses it, and where/when they use it. Ask at most three questions, then move on.
+1. **Frame (one short round, only if needed).** Confirm what is being built, who uses it, and
+   where/when. At most three questions, then proceed. Skip it if the description already covers it.
 
-2. **Research the end user.** Use available research tools to investigate the real user.
-   Ground every claim in findings, not assumptions. Cover, at minimum, these dimensions:
-   - **Environment & moment of use** — where, when, and on what device they use it; the
-     specific moment they reach for it.
-   - **Learning science** — how this user actually takes in information and forms habits.
-     How are they trained or wired to process things? Do they rely on recognition over
-     recall, pattern-matching, scanning? What does the research on this population's
-     learning say? (A nurse scans under time pressure; a second-grader learns differently
-     from an adult — design accordingly.)
-   - **State of mind** — the user's psychological and emotional condition at the moment of
-     use. Fatigue, stress, attention scarcity, emotional load. This is distinct from
-     cognitive load: it is how they FEEL, not just how much they can process. Design for
-     the tired, distracted, end-of-shift version of the user, not the rested ideal.
-   - **Cognitive load & accessibility** — processing demands and accessibility needs
-     (contrast, hit targets, readability, error tolerance).
-   - **Competitive landscape** — what already exists for this user. What do those tools or
-     workarounds get right, what do they get wrong, and where is the gap this product fills?
-     Include informal workarounds (e.g. paper, sticky notes), not just named products.
+2. **Research the end user.** Use research tools to investigate the real user; ground every claim
+   in findings, not assumptions. Cover: environment & moment of use; how they FEEL at that moment
+   (fatigue, stress, attention); how they process information (recognition vs. recall, scanning);
+   their constraints and accessibility needs; and what they use today, including informal
+   workarounds. Distinguish the user from the buyer when they differ, but write the brief around
+   the user. Do not invent statistics or sources.
 
-   Distinguish the **user** (who uses it) from the **buyer** (who pays for it) when they
-   differ, but write the brief around the user, since the user is who the design serves.
+3. **Write the one-page brief.** Fill the five sections of references/brief-template.md — At a
+   glance, The user, Problem & goals, Design direction, Scope. Keep each tight. Write the
+   "At a glance" summary last (distilled from the rest) but place it first; it must orient a
+   reader who never scrolls further.
 
-3. **Write the brief.** Fill out every section in references/brief-template.md in order.
-   Keep each section tight — this is a working document, not an essay.
+4. **Offer to go deeper (optional, only if useful).** The one-pager is the default deliverable.
+   Offer the template's optional depth sections — framework/structure, cognitive/learning
+   foundation, competitive context, open questions, and an evidence map tracing decisions to
+   sources — only when the brief needs to defend its decisions or the product has real domain
+   complexity. Build them only if the user wants them; never pad the one-pager with them.
 
-4. **Build the persona in.** The user persona is not a separate deliverable; it lives in
-   the Target User section of the brief, informed by the research from step 2.
-
-5. **Output.** Return the completed brief as clean markdown the user can paste directly
-   into Claude Design. End with a one-line note on anything still unverified or assumed.
-
-## The brief must contain
-
-Baseline (every brief): brand overview, project scope, goals, target user (with research),
-deliverables. The three that take a brief from fine to great: tone & intent, anti-patterns
-(what to avoid), success criteria. See references/brief-template.md for the full structure.
+5. **Output.** Deliver clean, paste-ready markdown the user can drop straight into Claude Design.
+   End with a one-line note on anything unverified or assumed, and flag any borrowed statistic to
+   confirm against primary sources.
 
 ## Boundaries
 
 - Do NOT design, wireframe, or generate UI. Stop at the brief.
 - Do NOT invent statistics or sources. If research is thin, say so plainly.
-- Do NOT pad. A great brief is short and specific.
+- Do NOT pad. One page by default; depth only on request.
 - Keep the user at the center even when a separate buyer exists.
+- Do NOT batch questions or front-load a questionnaire.

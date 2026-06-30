@@ -1,6 +1,8 @@
 # design-brief
 
-A [Claude](https://claude.com/claude-code) skill that turns a short product description into a **research-backed design brief** — the artifact you hand to Claude Design *before* designing a single screen.
+A [Claude](https://claude.com/claude-code) skill that turns a short product description into a
+**concise, research-backed design brief** — one page you hand to Claude Design *before* designing
+a single screen.
 
 > Design starts with the user, not the screen. A brief without a researched user is a guess.
 
@@ -9,24 +11,34 @@ A [Claude](https://claude.com/claude-code) skill that turns a short product desc
 Give it a one-line product idea and it will:
 
 1. **Clarify the frame** — what's being built, who uses it, and where/when (asks at most three questions, then moves on).
-2. **Research the real end user** — grounding every claim in findings, not assumptions, across:
-   - **Environment & moment of use** — device, setting, and the exact moment they reach for it
-   - **Learning science** — how this user actually takes in information and forms habits
-   - **State of mind** — how they *feel* at the moment of use (fatigue, stress, attention scarcity)
-   - **Cognitive load & accessibility** — processing limits and accessibility needs
-   - **Competitive landscape** — what already exists, including informal workarounds
-3. **Write the brief** — filling out a tight, specific template.
-4. **Build the persona in** — the user persona lives inside the brief, not as a separate doc.
+2. **Research the real end user** — grounding claims in findings, not assumptions: their environment and moment of use, how they *feel* then, how they process information, their constraints, and what they use today (including informal workarounds).
+3. **Write a one-page brief** — five tight sections, led by an *At a glance* summary.
+4. **Go deeper only if asked** — research grounding, competitive analysis, and an evidence map are available on request, not forced into the one-pager.
 5. **Output** — clean markdown you can paste straight into Claude Design.
 
 It stops at the brief. It does **not** design, wireframe, or generate UI.
+
+## The one-page brief
+
+| Section | What it covers |
+| --- | --- |
+| **At a glance** | Why we're building this · who it's for · the core insight · the high-level things to know. Written last, placed first. |
+| **The user** | The researched user in one tight paragraph — context, state of mind, how they process information, constraints. |
+| **Problem & goals** | The real problem and how you'll know the design worked. |
+| **Design direction** | Tone & intent · must-have requirements · anti-patterns. |
+| **Scope** | In for v1; out (later). |
+
+Need to defend the decisions or handle real domain complexity? The template's **optional
+"go deeper"** sections add a framework, a cognitive-science foundation, competitive context, open
+questions, and an evidence map — on request, never forced into the page.
 
 ## What's in here
 
 | File | Purpose |
 | --- | --- |
 | `SKILL.md` | The skill itself — instructions Claude follows to produce a brief. |
-| `references/brief-template.md` | The 8-section brief structure the skill fills out. |
+| `references/brief-template.md` | The one-page brief structure (plus optional depth). |
+| `examples/budgeting-app-brief.md` | A sample one-page brief produced by the skill. |
 
 ## Installing the skill
 
@@ -48,16 +60,9 @@ Then in Claude Code, just describe what you want to build:
 
 Claude will pick up the `design-brief` skill automatically.
 
-## The brief structure
-
-Every brief covers a baseline — brand overview, scope, goals, **researched** target user, and deliverables. The three sections that take a brief from fine to great:
-
-- **Tone & intent** — how it should feel
-- **Anti-patterns** — what to avoid, both generic and specific to *this* user
-- **Success criteria** — concrete, observable, tied to the user's real task
-
-See [`references/brief-template.md`](references/brief-template.md) for the full template.
-
 ## For students
 
-This skill is a teaching example for designing *with* Claude. The lesson it encodes: good design output depends on good design input. Before asking an AI to make something look good, you have to tell it who it's for, what they're feeling when they use it, and how you'll know it worked. The brief is where that thinking lives.
+This skill is a teaching example for designing *with* Claude. The lesson it encodes: good design
+output depends on good design input. Before asking an AI to make something look good, you have to
+tell it who it's for, what they're feeling when they use it, and how you'll know it worked. The
+brief is where that thinking lives — and a good one fits on a page.

@@ -1,39 +1,48 @@
 # Design Brief — Template
 
-Fill every section. Keep each one tight and specific.
+A starting brief: one page, five sections. It's the input you hand to Claude Design before any
+screen exists. Keep each section to a few tight lines — depth comes from specificity, not length.
 
-## 1. Brand Overview
-Three adjectives that describe the product's personality. One line of mission.
+## At a glance
+The one page a reader gets if they read nothing else. Write it **last**, distilled from the
+sections below, but place it **first**.
+- **Why we're building this** — the problem and the stakes, in two sentences.
+- **Who it's for** — the primary user and their one defining constraint, 1–2 lines.
+- **The core insight** — the single reframe that should drive the design, one sentence.
+- **Things to know before you design** — 3–5 bullets: the headline requirements, the v1 scope
+  boundary, and the central tension.
 
-## 2. Project Scope
-What this is, and just as importantly, what it is not (this MVP vs. later).
+## The user
+One tight paragraph, built from research not assumption: where and when they use it (device,
+setting, the exact moment they reach for it), how they FEEL at that moment (fatigue, stress,
+attention scarcity), and how they process information (recognition vs. recall, scanning under
+pressure). End with their hard constraints — one-handed? interrupted? accessibility needs? Note
+the buyer in a clause if it differs from the user, but design for the user.
 
-## 3. Goals
-What the product needs to accomplish for the user and the business. 2–4 bullets.
+## Problem & goals
+The real-world problem and its specific, designable-against failure modes — why getting this
+wrong matters. Then how you'll know the design worked: 3–4 concrete, observable outcomes tied
+back to that problem.
 
-## 4. Target User (researched)
-The person who actually uses this. Built from research, not assumption:
-- **Who they are** — role, and their world in a sentence.
-- **Environment & moment of use** — device, setting, and the exact moment they reach for it.
-- **Learning science** — how this user takes in information and forms habits (recognition
-  vs. recall, scanning, pattern-matching, age-appropriate learning). Design implications.
-- **State of mind** — how they FEEL at the moment of use: fatigue, stress, attention
-  scarcity, emotional load. The realistic version of the user, not the ideal one.
-- **Cognitive load & accessibility** — processing limits and accessibility needs.
-- **Competitive landscape** — what already exists (including informal workarounds), what it
-  gets right, what it gets wrong, and the gap this product fills.
-- **Buyer (if different)** — one line, if the person paying isn't the person using. Keep the
-  section's focus on the user.
+## Design direction
+- **Tone & intent** — how it should feel, and what it must never feel like.
+- **Must-haves** — 4–6 concrete, testable requirements (favor "must"). Cover information
+  hierarchy, the input model, accessibility, and trust/privacy where they matter.
+- **Anti-patterns** — the don'ts: failure modes of existing tools and temptations to resist.
 
-## 5. Deliverables
-What Claude Design should produce (screens, flows, states).
+## Scope
+In scope for v1; out of scope (later), explicitly.
 
-## 6. Tone & Intent
-How it should feel. The emotional register. (e.g. calm, glanceable, impossible to misread.)
+---
 
-## 7. Anti-patterns
-What to avoid — both visual defaults (gradients, glassmorphism, clutter) and things wrong
-for THIS user specifically.
-
-## 8. Success Criteria
-How you would know the design worked. Concrete, observable, tied to the user's real task.
+## Optional: go deeper
+Add these only when the brief needs to defend its decisions or the product has real domain
+complexity — never by default, and keep them out of the one-pager above.
+- **Framework / structure** — a domain framework the product is built on (e.g. I-PASS), if any.
+- **Cognitive / learning foundation** — the research mechanisms behind the must-haves (state the
+  mechanism, not just the conclusion).
+- **Competitive context** — what exists, including informal workarounds, and the gap this fills.
+- **Open questions** — genuine forks left for design exploration.
+- **Evidence map** — a two-column table tracing each major design decision to the finding that
+  backs it. Note that any borrowed statistic must be validated against primary sources before
+  being treated as a target.
